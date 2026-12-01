@@ -1,0 +1,18 @@
+name: Build EXE
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Giai nen
+        shell: pwsh
+        run: Expand-Archive -Path "Tools_ZION_Guild_free.zip" -DestinationPath src -Force
+      - name: Build
+        shell: pwsh
+        run: msbuild "src/Tools ZION Guild.csproj" /p:Configuration=Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tools-ZION-Guild
+          path: src/bin/Release/*.exe
