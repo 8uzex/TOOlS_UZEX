@@ -9,6 +9,11 @@ jobs:
       - name: Giai nen
         shell: pwsh
         run: Expand-Archive -Path "Tools_ZION_Guild_free.zip" -DestinationPath src -Force
+      - name: Va loi Thread
+        shell: pwsh
+        run: |
+          $f = "src/Runner.cs"
+          (Get-Content $f -Raw) -replace 'new Thread\(delegate', 'new Thread((ThreadStart)delegate' | Set-Content $f -Encoding utf8BOM
       - name: Build
         shell: pwsh
         run: msbuild "src/Tools ZION Guild.csproj" /p:Configuration=Release
