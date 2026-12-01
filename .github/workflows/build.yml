@@ -16,7 +16,7 @@ jobs:
           (Get-Content $f -Raw) -replace 'new Thread\(delegate', 'new Thread((ThreadStart)delegate' | Set-Content $f -Encoding utf8BOM
       - name: Build
         shell: pwsh
-        run: msbuild "src/Tools ZION Guild.csproj" /p:Configuration=Release
+        run: msbuild "src/Tools ZION Guild.csproj" /p:Configuration=Release /p:LangVersion=latest /clp:ErrorsOnly /nologo
       - uses: actions/upload-artifact@v4
         with:
           name: Tools-ZION-Guild
